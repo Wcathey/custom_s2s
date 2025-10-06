@@ -41,6 +41,27 @@ The pipeline is optimized for AMD64 architecture with CUDA support and designed 
    export HF_TOKEN=your_huggingface_token_here
    ```
 
+### Docker Registry Authentication (For Pushing Images)
+
+If you plan to push images to Docker Hub, set up your Docker credentials:
+
+1. Set up your environment variables in `.env` (copy from `.env.example`):
+   ```bash
+   DOCKER_USERNAME=your_docker_username_here
+   DOCKER_ACCESS_TOKEN=your_docker_access_token_here
+   ```
+
+2. Login to Docker Hub:
+   ```bash
+   docker login -u $DOCKER_USERNAME
+   ```
+   When prompted, enter your `DOCKER_ACCESS_TOKEN`.
+
+   Or use the token directly:
+   ```bash
+   echo $DOCKER_ACCESS_TOKEN | docker login -u $DOCKER_USERNAME --password-stdin
+   ```
+
 ### Option 1: Cache Mounting (Recommended)
 ```bash
 # Build the image (fast build, no model downloads)

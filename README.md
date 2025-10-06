@@ -113,6 +113,27 @@ This setting:
 
 https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
 
+#### Docker Registry Login (Required for pushing images)
+
+To push images to Docker Hub, you need to authenticate with your Docker credentials:
+
+1. Set up your environment variables in `.env` (copy from `.env.example`):
+   ```bash
+   DOCKER_USERNAME=your_docker_username_here
+   DOCKER_ACCESS_TOKEN=your_docker_access_token_here
+   ```
+
+2. Login to Docker Hub using CLI:
+   ```bash
+   docker login -u $DOCKER_USERNAME
+   ```
+   When prompted for password, enter your `DOCKER_ACCESS_TOKEN` from your `.env` file.
+
+   Alternatively, you can use the token directly:
+   ```bash
+   echo $DOCKER_ACCESS_TOKEN | docker login -u $DOCKER_USERNAME --password-stdin
+   ```
+
 #### Start the docker container
 ```docker compose up```
 
