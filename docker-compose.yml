@@ -1,0 +1,46 @@
+---
+services:
+
+  talkwai:
+    build:
+      context: .
+      dockerfile: ${DOCKERFILE:-Dockerfile}
+    command: 
+      - python3 
+      - s2s_pipeline.py 
+      - --stt
+      - whisper
+      - --llm
+      - transformers
+      - --tts
+      - csm
+      - --lm_model_name 
+      - meta-llama/Llama-3.2-1B-Instruct
+      - --recv_host 
+      - 0.0.0.0 
+      - --send_host 
+      - 0.0.0.0 
+      - --init_chat_role 
+      - system
+      - --init_chat_prompt
+      - "You are a helpful and friendly AI assistant. You are polite, respectful, and aim to provide concise responses of less than 20 words."
+    expose:
+      - 12345/tcp
+      - 12346/tcp
+    ports:
+      - 12345:12345/tcp
+      - 12346:12346/tcp
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      - ./s2s_pipeline.py:/usr/src/app/s2s_pipeline.py
+    environment:
+      - TORCHINDUCTOR_CACHE_DIR=/usr/src/app/tmp
+      - PYTHONUNBUFFERED=1
+      - HF_TOKEN=${HF_TOKEN}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['0']
+              capabilities: [gpu]
